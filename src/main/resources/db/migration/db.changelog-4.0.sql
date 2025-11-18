@@ -1,0 +1,7 @@
+CREATE TABLE transaction(
+id BIGSERIAL PRIMARY KEY,
+from_card INT,
+to_card INT,
+amount DECIMAL(10, 2) NOT NULL CHECK (amount > 0),
+FOREIGN KEY (from_card) REFERENCES card(id) ON DELETE SET NULL,
+FOREIGN KEY (to_card) REFERENCES card(id) ON DELETE SET NULL);

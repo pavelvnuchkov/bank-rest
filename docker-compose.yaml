@@ -1,0 +1,26 @@
+version: "3.5"
+volumes:
+  postgres_mobile1:
+services:
+  postgres_mobile1:
+    image: postgres:17-bookworm
+    restart: "always"
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: 'postgres'
+      POSTGRES_PASSWORD: 'postgres'
+      POSTGRES_DB: 'bank'
+    volumes:
+      - postgres_mobile1:/var/lib/postgresql/data
+  bank_rest:
+    build: .
+    ports:
+      - '8080:8080'
+    depends_on:
+      - postgres_mobile1
+    environment:
+      POSTGRESQL_URL: 'postgres_mobile1'
+      POSTGRESQL_PASSWORD: 'postgres'
+      POSTGRESQL_USER: 'postgres'
+      POSTGRESQL_DB: 'bank'
